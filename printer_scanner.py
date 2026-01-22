@@ -15,7 +15,9 @@ def find_printers_windows():
         result = subprocess.run(
             ['wmic', 'printer', 'get', 'name,portname,drivername,status'],
             capture_output=True,
-            text=True
+            text=True,
+            encoding='cp866',
+            errors='ignore'
         )
         print(result.stdout)
 
@@ -25,7 +27,9 @@ def find_printers_windows():
         result = subprocess.run(
             ['powershell', '-Command', ps_command],
             capture_output=True,
-            text=True
+            text=True,
+            encoding='cp866',
+            errors='ignore'
         )
         print(result.stdout)
 

@@ -38,7 +38,7 @@ def scan_network():
         # Для Windows используем arp -a
         print("Сканирование устройств в сети (Windows)...")
         try:
-            result = subprocess.run(['arp', '-a'], capture_output=True, text=True)
+            result = subprocess.run(['arp', '-a'], capture_output=True, text=True, encoding='cp866', errors='ignore')
             print(result.stdout)
         except Exception as e:
             print(f"Ошибка сканирования: {e}")
@@ -69,7 +69,7 @@ def get_network_info():
 
     if system == "Windows":
         try:
-            result = subprocess.run(['ipconfig'], capture_output=True, text=True)
+            result = subprocess.run(['ipconfig'], capture_output=True, text=True, encoding='cp866', errors='ignore')
             print(result.stdout)
         except Exception as e:
             print(f"Ошибка: {e}")
